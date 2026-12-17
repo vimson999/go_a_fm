@@ -1,0 +1,100 @@
+.ticket-card {
+  background: #ffffff;
+  border: 2rpx solid #e6e0d4;
+  border-radius: 40rpx;
+  overflow: hidden;
+  margin-bottom: 36rpx;
+}
+
+.ticket-half {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.ticket-title {
+  font-size: 46rpx;
+  line-height: 58rpx;
+  font-weight: 700;
+  color: #141414;
+}
+
+.ticket-desc {
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: #726d64;
+}
+
+.ticket-perforation {
+  border-top: 2rpx dashed #d6cfc2;
+  margin: 0 32rpx;
+}
+
+.ticket-input-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #f7f5f0;
+  border: 2rpx solid #d6cfc2;
+  border-radius: 26rpx;
+  padding: 22rpx 26rpx;
+}
+
+.ticket-input {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #141414;
+  letter-spacing: 2rpx;
+}
+
+.ticket-paste {
+  flex-shrink: 0;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1b5e4b;
+  padding-left: 16rpx;
+}
+
+.ticket-helper {
+  display: block;
+  text-align: center;
+  font-size: 24rpx;
+  color: #726d64;
+}
+
+.ticket-helper__link {
+  color: #1b5e4b;
+  font-weight: 600;
+}
+
+.redeem-sec-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #141414;
+  margin-bottom: 18rpx;
+}
+
+.redeem-hist-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.redeem-hist-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #141414;
+}
+
+.redeem-hist-meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #726d64;
+}

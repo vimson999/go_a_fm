@@ -1,0 +1,55 @@
+# OS & IDE
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Reference materials & local design drafts (keep out of git)
+小程序参考/
+design/
+exports/
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Secrets & generated seed codes
+.env
+.env.*
+!.env.example
+**/seed_codes_*.txt
+**/seed_codes_*.csv
+**/seed_codes_*.json
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+server/data/*.sqlite*
+
+# Node & Taro build artifacts
+node_modules
+node_modules/
+dist/
+build/
+.taro/
+.swc/
+miniapp/dist/
+server/dist/
+renderer/.remotion-bundle/
+worker/work_jobs/
+server/data/uploads/
+server/data/outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

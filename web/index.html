@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>晓山明 · 智影工坊（教育号 AI 出片工作台 v0.1）</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">山</span>
+          <div>
+            <div class="brand-title">晓山明 · 智影工坊</div>
+            <div class="brand-sub">教育号 / 教培专版 v0.1 · 9:16 竖屏安全区校准</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="seedPill" class="pill pill-pine">内测码 20 席开放中</span>
+          <div id="userChip" class="user-chip hidden">
+            <span id="userName">未登录</span>
+            <strong id="userCredits">0 分</strong>
+          </div>
+          <button id="openRedeemBtn" class="btn btn-outline btn-sm" type="button">兑换体验码</button>
+          <button id="openAuthBtn" class="btn btn-ink btn-sm" type="button">登录 / 注册</button>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm hidden" type="button">退出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-strip">
+        <div>
+          <span class="eyebrow">EDITORIAL VIDEO STUDIO · 1080×1920</span>
+          <h1>粘贴教研讲义，2 分钟生成代码级竖屏口播</h1>
+          <p class="hero-desc">
+            告别千篇一律的闪屏 PPT。支持「教研知识卡片（公式/步骤/误区对比）」与「IP 照片缓动口播」，
+            自动配音、毫秒级高亮字幕、广电 `-16 LUFS` 响度标准化，按成片实长结算，多退少不补。
+          </p>
+        </div>
+        <div class="hero-pricing-card">
+          <div class="pricing-tag">内测种子计划</div>
+          <div class="pricing-line"><span>新用户注册礼</span><strong>150 积分</strong></div>
+          <div class="pricing-line"><span>首批 20 体验码</span><strong>+300 积分</strong></div>
+          <div class="pricing-line"><span>尝鲜充值 / 创始年卡</span><strong>¥299 / ¥999</strong></div>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <!-- Left: Create Workbench -->
+        <section class="panel create-panel">
+          <div class="panel-head">
+            <div>
+              <h2>01 · 创作台</h2>
+              <p class="panel-sub">先选模板，再贴入 50–1,000 字口播文案即可出片</p>
+            </div>
+            <div class="demo-buttons">
+              <button class="btn btn-chip" type="button" data-demo="math">例1：几何公式推导</button>
+              <button class="btn btn-chip" type="button" data-demo="parent">例2：家长陪读三误区</button>
+              <button id="clearScriptBtn" class="btn btn-chip" type="button">清空</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="titleInput">视频标题（选填，留空则由 AI 自动提炼）</label>
+            <input
+              id="titleInput"
+              type="text"
+              maxlength="60"
+              placeholder="例如：为什么圆的面积等于 πr²？动画一步看懂"
+            />
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="scriptInput">口播文案（20 ~ 3,000 字）</label>
+              <span id="scriptStats" class="stats-badge">0 字 · 预估 0s · 约 0 积分</span>
+            </div>
+            <textarea
+              id="scriptInput"
+              rows="9"
+              maxlength="3000"
+              placeholder="直接粘贴您的教研口播稿、错题讲解、升学政策拆解或课堂金句……"
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>02 · 选择视觉风格（v0.1 首发两套教育高质感模板）</label>
+            <div class="style-grid">
+              <button class="style-card active" type="button" data-style="structured_ppt">
+                <div class="style-card-top">
+                  <span class="style-badge badge-pine">教研首选</span>
+                  <span class="style-price">10 积分 / 分钟</span>
+                </div>
+                <div class="style-name">教研知识卡片</div>
+                <div class="style-desc">深松绿黑板视觉 · 公式推导、步骤卡片、常见误区 vs 正确做法对比</div>
+              </button>
+
+              <button class="style-card" type="button" data-style="ip_photo_talk">
+                <div class="style-card-top">
+                  <span class="style-badge badge-cinnabar">信任 IP</span>
+                  <span class="style-price">15 积分 / 分钟</span>
+                </div>
+                <div class="style-name">IP 照片口播</div>
+                <div class="style-desc">上传讲师/课堂照片 · 电影级缓动运镜、浮动金句卡与安全区居中字幕</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="ipPhotoSection" class="field-group hidden">
+            <div class="label-row">
+              <label>IP 形象 / 课堂照片（最多 10 张，单张 ≤ 5MB）</label>
+              <span id="photoCountBadge" class="stats-badge">已上传 0 / 10 张</span>
+            </div>
+            <div class="upload-box">
+              <input id="photoFileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+              <button id="pickPhotoBtn" class="btn btn-outline btn-sm" type="button">+ 选择并上传照片</button>
+              <span class="upload-hint">建议竖图或高清横图；若暂未上传，系统将自动使用极简板书背景兜底</span>
+            </div>
+            <div id="photoPreviewGrid" class="photo-grid"></div>
+          </div>
+
+          <div class="field-group two-col">
+            <div>
+              <label>03 · 讲解音色（豆包 2.0 精品人声）</label>
+              <div class="voice-grid">
+                <button class="voice-pill active" type="button" data-voice="zh_female_warm">
+                  <strong>亲和讲解女声</strong>
+                  <span>温暖知性 · 适合学科/家教</span>
+                </button>
+                <button class="voice-pill" type="button" data-voice="zh_male_story">
+                  <strong>沉稳讲解男声</strong>
+                  <span>清晰扎实 · 适合政策/干货</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label>语速与成片设置</label>
+              <div class="rate-row">
+                <button class="rate-btn" type="button" data-rate="0.9">0.9x</button>
+                <button class="rate-btn active" type="button" data-rate="1.0">1.0x 推荐</button>
+                <button class="rate-btn" type="button" data-rate="1.1">1.1x</button>
+              </div>
+              <label class="checkbox-row">
+                <input id="bgmCheckbox" type="checkbox" checked />
+                <span>开启轻柔氛围底噪/配乐自动闪避（-16 LUFS 标准）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="submit-bar">
+            <div class="submit-meta">
+              <div class="submit-cost">
+                预扣 <strong id="frozenCreditsDisplay">0</strong> 积分
+                <span id="estDurationDisplay">（约 0 秒）</span>
+              </div>
+              <div class="submit-rule">按成片真实时长结算，多退少不补；系统异常 100% 自动退回</div>
+            </div>
+            <button id="submitTaskBtn" class="btn btn-ink btn-lg" type="button">
+              立即生成 9:16 教研视频
+            </button>
+          </div>
+        </section>
+
+        <!-- Right: Queue & Works -->
+        <section class="panel works-panel">
+          <div class="panel-head">
+            <div>
+              <h2>02 · 成片与渲染队列</h2>
+              <p class="panel-sub">渲染中每 2.5 秒自动刷新进度，完成后可直接预览、下载 MP4 与复制标题</p>
+            </div>
+            <button id="refreshTasksBtn" class="btn btn-outline btn-sm" type="button">刷新</button>
+          </div>
+
+          <div id="worksEmpty" class="empty-state">
+            <div class="empty-title">还没有生成记录</div>
+            <p>点左侧「例1：几何公式推导」，20 秒即可看到完整成片从脚本到 9:16 MP4 落地。</p>
+          </div>
+          <div id="worksList" class="works-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>晓山明 · 智影工坊 v0.1（邀约内测版）</span>
+      <span>成片自动附带“AI辅助生成”合规水印 · 付费充值/创始年卡请联系管理员开通兑换码</span>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>登录 / 注册工作台</h3>
+          <button class="modal-close" type="button" data-close-modal="authModal">×</button>
+        </div>
+        <p class="modal-desc">
+          输入手机号或微信号即可进入，新账号自动赠送 <strong>150 积分</strong>；若已有首批体验兑换码，可一并填写激活（额外 +300 积分）。
+        </p>
+        <div class="field-group">
+          <label for="authAccountInput">手机号 / 微信号（必填）</label>
+          <input id="authAccountInput" type="text" placeholder="例如：13800138000 或 wx_teacher_li" />
+        </div>
+        <div class="field-group">
+          <label for="authNicknameInput">称呼（选填）</label>
+          <input id="authNicknameInput" type="text" placeholder="例如：李老师 / 晓山教研" />
+        </div>
+        <div class="field-group">
+          <label for="authCodeInput">首批体验兑换码（选填）</label>
+          <input id="authCodeInput" type="text" placeholder="例如：SEED-XXXX-XXXX" />
+        </div>
+        <div id="authError" class="form-error hidden"></div>
+        <button id="confirmAuthBtn" class="btn btn-ink btn-block" type="button">进入工作台</button>
+        <button id="quickGuestBtn" class="btn btn-outline btn-block modal-secondary-btn" type="button">
+          免填账号 · 一键先试 150 积分
+        </button>
+      </div>
+    </div>
+
+    <!-- Redeem Modal -->
+    <div id="redeemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>兑换首批 300 积分体验码</h3>
+          <button class="modal-close" type="button" data-close-modal="redeemModal">×</button>
+        </div>
+        <p id="redeemBatchStatus" class="modal-desc">每码可兑换 300 积分（约做 20~30 分钟 9:16 教研视频），每人限领 1 次。</p>
+        <div class="field-group">
+          <label for="redeemCodeInput">输入兑换码</label>
+          <input id="redeemCodeInput" type="text" placeholder="SEED-XXXX-XXXX" />
+        </div>
+        <div id="redeemError" class="form-error hidden"></div>
+        <button id="confirmRedeemBtn" class="btn btn-pine btn-block" type="button">立即兑换</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
